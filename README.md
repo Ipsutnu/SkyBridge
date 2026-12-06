@@ -1,4 +1,4 @@
-# SkyBridge 1.0.0
+# SkyBridge
 
 SkyBridge is a Windows x64 SKSE plugin for sending compact messages between
 nearby Skyrim players connected through PlayerHub. A mod can use it to announce
