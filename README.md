@@ -25,6 +25,9 @@ Translations and Debug tabs.
 SkyBridge 1.0.0 requires consumer DLLs built against this SDK. Install
 SkyBilliards 0.2.94 or a newer compatible build. Update SkyTV separately.
 
+
+
+
 ## Start an integration
 
 Copy `SDK/API.h` from the release into your Windows x64 C++ project. No import
@@ -33,6 +36,7 @@ triggered by a menu. If the menu runs elsewhere, dispatch them with SKSE's task
 interface. Register channels and receive rules during game-thread initialization
 when the Bridge DLL is available, even while the Bridge is disabled. Retry
 initialization later if the DLL is unavailable at the first opportunity.
+
 
 ### Register a channel
 
@@ -64,6 +68,8 @@ or hyphens. Coordinate your public channel number before shipping. Channel 42
 here is a placeholder. Registration only detects conflicts on the local PC.
 All clients of your mod must use the same channel number and message format.
 
+
+
 ### Define how announcements are received
 
 ```cpp
@@ -88,6 +94,8 @@ announcement until that tuple goes quiet and expires. An outgoing discovery
 priority alone does not set a wake flag on the wire. Incoming rules must be
 installed by the receiving mod.
 
+
+
 ### Check status and wake for a user action
 
 ```cpp
@@ -103,6 +111,8 @@ if (bridge->status() != SkyBridge::Status::Active) return;
 `requestEnableForSend()` honors the player's wake-on-send preference and
 returns true only when the Bridge is active. Call it for deliberate actions,
 such as pressing Share, rather than from a background broadcast loop.
+
+
 
 ### Queue a message
 
@@ -136,6 +146,8 @@ Use the same session number for messages belonging to a shared object.
 It is a scheduling hint. Packets remain visible to compatible nearby clients.
 Use the same owner hint on packets whose order must be preserved.
 
+
+
 ### Receive messages and keep active sessions awake
 
 ```cpp
@@ -158,6 +170,8 @@ your own sequence number for application-level ordering or acknowledgments.
 `markActivity()` resets the Bridge's inactivity timer when the handle is
 valid and the Bridge is active. Call it during real use, such as a shared
 session the player is participating in.
+
+
 
 ### Supply positions and clear queues
 
@@ -184,6 +198,8 @@ transmitting pose may finish. Clearing queues does not remove registrations.
 
 See `SDK/SwitchExample.cpp` for a complete consumer example.
 
+
+
 ## Transport and testing
 
 All channels share one outgoing pose stream per player. The hold is 250 ms
@@ -207,6 +223,9 @@ announcement, send a state change back, then fill one channel's queue in a
 single game-thread callback and verify that the fifth valid send reports
 `QueueFull`. Test this alongside a live SkyBilliards session to check that
 channels are isolated.
+
+
+
 
 ## Source build
 
