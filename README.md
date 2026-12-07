@@ -211,8 +211,7 @@ channels are isolated.
 ## Source build
 
 The SkyBridge target uses `SharedBridge/Transport.cpp` and publishes
-`SharedBridge/API.h`. The historical `SkyBridge/` test harness is separate.
-Build from the repository root or the release archive's `Source/` directory. Use Visual Studio 2022,
+`SharedBridge/API.h`. Use Visual Studio 2022,
 Windows SDK, CMake 3.21+ and vcpkg. Point `COMMONLIB_SOURCE_DIR` at the pinned
 CommonLibSSE NG checkout (commit
 `9955ae3b18dd0aedbebb58fa207a4b7180eb6d67`) and initialize its submodules.
